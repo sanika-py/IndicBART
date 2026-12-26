@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env*
+.venv/
+models/*
+!models/README.md
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.bundle
+dist/
+data/checkpoint_splits/
