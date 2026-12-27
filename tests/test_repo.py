@@ -30,6 +30,15 @@ class Tests(unittest.TestCase):
             c.write(src/'training_config.json',dict(model_version='V5.1',selected_epoch=1,parent_epoch=8,checkpoint_accepted=True))
             with self.assertRaisesRegex(ValueError,'Incomplete'):
                 c.identity(src,{'model.safetensors':c.WEIGHT})
+    def test_catalog(self):
+        with (c.ROOT/'data/catalog.csv').open() as f:
+            for row in csv.DictReader(f):
+                p=c.ROOT/row['path']
+                self.assertEqual(c.digest(p),row['sha256'])
+                with p.open(encoding='utf-8-sig',newline='') as d: self.assertEqual(len(list(csv.DictReader(d))),int(row['rows']))
+    def test_expected_hash(self):
+        with zipfile.ZipFile(c.ROOT/'research/evaluation/AksharBuddy_V51_Cell7_Heldout.zip') as z:
+            self.assertEqual(json.loads(z.read('run.json'))['weight_sha256']['model.safetensors'],c.WEIGHT)
     def test_packaging_and_corruption(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t)

@@ -39,14 +39,14 @@ Only bind to an address assigned to your laptop. Keep this development server of
 - checkpoint.py assembles the release and verifies installed weights. Only the evaluated Safetensors file is accepted.
 - launch.py loads local MBartForConditionalGeneration with AlbertTokenizer. It appends EOS and the language ID directly with no V2 task prefix. It uses beam width 4 with three returned candidates. Overlength segments follow the application's segmentation and fallback logic.
 - guards.py contains Cell 7 checks and a written-quantity check alongside the backend's MPNet and readability validation. This integration is a new combination. No archived score measures its end-to-end quality.
-- data/ describes the private train, validation and test splits restored from the model export.
-- research/ documents the local folders for experiment scripts and evaluation reports.
+- data/catalog.csv records SHA-256 and row counts. base/ contains V5 and corrective/ contains V5.1. experimental/ contains V5.2 and V5.3. legacy/ preserves four earlier versions. checkpoint_splits/ is added from the original export, including any replay. Never concatenate versioned files as independent training rows. Keep held-out and historical test rows separate.
+- research/colab holds historical experiments, some requiring earlier notebook state. research/evaluation preserves diagnostics, original result ZIPs and regression review. These files are never imported by the server.
 - tests/ runs offline with the Python standard library. The packaging test uses temporary fixture bytes. It does not test actual GPU inference.
 
 ## Evidence and limitations
 
-The original Colab run used Transformers 4.57.3. The app may use another version. Run the live check before use. Treat names, dates, negation, roles and quantities as manual-review priorities. Always allow access to original text.
+V5.2 and V5.3 were rejected. On 500 V5.3 validation examples, V5.1 copied 99 and V5.3 epoch 2 copied 110. V5.3 did not run the untouched test comparison. On the separate 120-case Cell 7 challenge, the strict Cell 6 reranker returned all originals. It is archived only. Beam 4 alone copied 59/120. Neither statistic predicts performance on live OCR. The original Colab run used Transformers 4.57.3. The app may use another version. Run the live check before use. Treat names, dates, negation, roles and quantities as manual-review priorities. Always allow access to original text.
 
 ## Data handling
 
-Keep assembled model archives, Drive exports and credentials private. See [data handling](data/README.md). Dataset versions overlap and some examples are synthetic or automatically adapted. Retain source, attribution and licence columns. Check redistribution rights for each dataset and the original model before release. No new blanket licence is granted. Never upload patient, student or private OCR documents into the repository.
+Keep assembled model archives, Drive exports and credentials private. See [data attribution](data/README.md). Dataset versions overlap and some examples are synthetic or automatically adapted. Retain source, attribution and licence columns. Check redistribution rights for each dataset and the original model before release. No new blanket licence is granted. Never upload patient, student or private OCR documents into the repository.

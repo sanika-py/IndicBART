@@ -1,1 +1,1 @@
-Run the build notebook with your private Drive checkpoint. The packaging script verifies the evaluated model and copies it into models/indicbart-v51-epoch1/ locally. Keep this folder out of version control.
+The source archive intentionally has no tensor files. The builder adds indicbart-v51-epoch1/ from the accepted December 25 Drive export. The frozen weight hash is pinned in checkpoint.py and confirmed by research/evaluation/AksharBuddy_V51_Cell7_Heldout.zip → run.json. Never substitute generic IndicBART, V2, V5.2 or a V5.3 adapter. Keep this directory out of Git.
