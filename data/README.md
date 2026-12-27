@@ -1,0 +1,1 @@
+Private training and validation files stay outside Git. The model builder restores train.csv, validation.csv and test.csv in data/checkpoint_splits from the accepted export. Keep legacy, base, corrective and experimental data separate to avoid replay overlap.

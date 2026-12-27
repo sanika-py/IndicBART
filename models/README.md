@@ -1,0 +1,1 @@
+Run the build notebook with your private Drive checkpoint. The packaging script verifies the evaluated model and copies it into models/indicbart-v51-epoch1/ locally. Keep this folder out of version control.
